@@ -4,7 +4,7 @@ services:
     container_name: jenkins
     restart: unless-stopped
     volumes:
-      - jenkins-data:/var/jenkins_home
+      - /mnt/storage/jenkins:/var/jenkins_home
     networks:
       - ci-internal
       - proxy
@@ -21,5 +21,3 @@ networks:
     external: true
   ci-internal:
     external: false
-volumes:
-  jenkins-data:

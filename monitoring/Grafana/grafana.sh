@@ -1,21 +1,13 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-set -e
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 if [ ! -f .env ]; then
-    echo "Génération de la configuration Code server..."
-
-    PASSWORD=$(openssl rand -hex 32)
-
-    cat > .env <<EOF
-CODE_SERVER_PASSWORD=$PASSWORD
-EOF
-
-    chmod 600 .env
-
-    echo ".env créé."
+  echo "Création du fichier .env Grafana."
+  (umask 077; printf 'GF_SECURITY_ADMIN_PASSWORD=%s\n' "$(openssl rand -hex 32)" > .env)
 else
-    echo ".env existe déjà, conservation de la configuration."
+  echo ".env Grafana existant conservé."
 fi
 
-docker compose up -d
+docker compose -f compose.yaml up -d

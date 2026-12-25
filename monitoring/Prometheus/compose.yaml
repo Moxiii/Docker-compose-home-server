@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
 
     volumes:
-      - prometheus-data:/prometheus
+      - /mnt/storage/prometheus:/prometheus
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
 
     networks:
@@ -14,6 +14,3 @@ services:
 networks:
   monitoring-internal:
     external: true
-
-volumes:
-  prometheus-data:

@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
 
     volumes:
-      - vw-data:/data
+      - /mnt/storage/vaultwarden:/data
 
     networks:
       - proxy
@@ -29,9 +29,6 @@ services:
       - "traefik.http.routers.vaultwarden.tls=true"
       - "traefik.http.services.vaultwarden.loadbalancer.server.port=80"
       - "traefik.docker.network=proxy"
-volumes:
-  vw-data:
-
 networks:
   proxy:
     external: true

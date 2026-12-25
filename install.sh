@@ -1,29 +1,22 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-set -e
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+echo "[1/5] Préparation du stockage..."
+sudo bash "$ROOT/scripts/create-storage-dirs.sh"
 
-echo "=================================="
-echo " Server bootstrap"
-echo "=================================="
+echo "[2/5] Mise à jour du système..."
+bash "$ROOT/scripts/update.sh"
 
-echo "[1/5] Updating system..."
-"$SCRIPT_DIR/scripts/update.sh"
+echo "[3/5] Installation de Docker..."
+bash "$ROOT/scripts/docker.sh"
 
-echo "[2/5] Installing Docker..."
-"$SCRIPT_DIR/scripts/docker.sh"
+echo "[4/5] Création des réseaux Docker..."
+bash "$ROOT/scripts/network.sh"
 
-echo "[3/5] Creating Docker networks..."
-"$SCRIPT_DIR/scripts/network.sh"
+echo "[5/5] Démarrage des applications..."
+bash "$ROOT/scripts/start-apps.sh"
 
-echo "[4/5] Installing UFW..."
-"$SCRIPT_DIR/scripts/ufw.sh"
-
-echo "[5/5] Installing WireGuard..."
-"$SCRIPT_DIR/scripts/wireguard.sh"
-
-echo
-echo "=================================="
-echo " Bootstrap completed successfully"
-echo "=================================="
+echo "Installation terminée."

@@ -4,7 +4,7 @@ services:
     image: ghcr.io/homarr/homarr:latest
     restart: unless-stopped
     volumes:
-      - homarr-data:/app/data
+      - /mnt/storage/homarr:/app/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - proxy
@@ -17,7 +17,6 @@ services:
       - "traefik.docker.network=proxy"
     environment:
       - SECRET_ENCRYPTION_KEY=${SECRET_ENCRYPTION_KEY}
+networks:
   proxy:
     external: true
-volumes:
-  homarr-data:

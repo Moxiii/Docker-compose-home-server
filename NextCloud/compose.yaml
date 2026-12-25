@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     volumes:
       - nextcloud-data:/var/www/html
+      - /mnt/storage/nextcloud/data:/var/www/html/data
     networks:
       - proxy
       - nextcloud-internal
@@ -33,12 +34,11 @@ services:
       - POSTGRES_PASSWORD=${NEXTCLOUD_POSTGRES_PASSWORD}
 
     volumes:
-      - nextcloud-db-data:/var/lib/postgresql/data
+      - /mnt/storage/nextcloud/postgres:/var/lib/postgresql/data
     networks:
       - nextcloud-internal
 
 volumes:
-  nextcloud-db-data:
   nextcloud-data:
 
 networks:
