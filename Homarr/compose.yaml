@@ -1,10 +1,10 @@
 services:
   homarr:
     container_name: homarr
-    image: ghcr.io/homarr/homarr:latest
+    image: ghcr.io/homarr-labs/homarr:latest
     restart: unless-stopped
     volumes:
-      - /mnt/storage/homarr:/app/data
+      - /mnt/storage/homarr:/appdata
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - proxy
